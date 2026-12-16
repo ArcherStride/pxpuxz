@@ -1,0 +1,177 @@
+> 📈 **free trading signals — daily picks** — [subscribe here](https://194-242-56-10.sslip.io/m/gh)
+
+<p align="center">
+<img src="assets/Notas-Animated.gif" alt="Notas Animation" />
+</p>
+
+<p align="center">
+<a href="https://snapcraft.io/notas"><img src="https://snapcraft.io/static/images/badges/en/snap-store-black.svg" alt="Get it from the Snap Store" height="56" /></a>
+</p>
+
+---
+
+<p align="center">
+<img src="assets/Unlock_Screen.png" alt="Unlock screen" width="40%"/>
+</p>
+
+---
+
+<p align="center">
+<img src="assets/Notes_View.webp" alt="Notes view" width="80%"/>
+</p>
+
+<p align="center">
+<img src="https://img.shields.io/badge/Rust-000000?style=for-the-badge&logo=rust&logoColor=white" alt="Rust Badge"/>
+<img src="https://img.shields.io/badge/GTK4-7D7D7D?style=for-the-badge&logo=gtk&logoColor=white" alt="GTK4 Badge"/>
+<img src="https://img.shields.io/badge/Linux-333333?style=for-the-badge&logo=linux&logoColor=white" alt="Linux Badge"/>
+</p>
+
+---
+
+```
+┌─────────────────────────────────────────────────────────────────────────┐
+│  A minimalist, secure note-taking application for Linux.                │
+│  Built with Rust and GTK4.                                              │
+│                                                                         │
+│  Encrypted with Tesseract — my own cascade crypto core.                 │
+│  Three layered ciphers. Argon2id key derivation.                        │
+│  Nothing leaves your device. No ads. No tracking. No internet.          │
+└─────────────────────────────────────────────────────────────────────────┘
+```
+
+---
+
+## Installation
+
+### Snap Store
+
+```bash
+sudo snap install notas
+```
+
+`notas_3.2.1_amd64.snap` sha256: `cb5f2797cf17bddc2cf1422e964141ba3949a3740e080345942f080ff4b316ec`
+
+### Debian package
+
+```bash
+sudo dpkg -i notas_3.2.3_amd64.deb 
+```
+
+<!-- release-checksums:start -->
+| File | SHA-256 |
+|---|---|
+| `notas_3.2.3_amd64.deb` | *sha256:ca2d71a505880de4fa86ab877ea5d5f7956e28cf8bb4fe8731545236f5fe2f76* |
+
+To verify the download:
+
+```bash
+sha256sum notas_3.2.3_amd64.deb
+```
+
+The [build attestation](https://github.com/jegly/Notas/attestations) confirms that this repository's release workflow built it (GitHub CLI: `gh attestation verify notas_3.2.3_amd64.deb --repo jegly/Notas`).
+<!-- release-checksums:end -->
+
+```
+┌─────────────────────────────────────────────────────────────────────────┐
+│  The DotGothic16 font is bundled and installed automatically            │
+└─────────────────────────────────────────────────────────────────────────┘
+```
+
+---
+
+## Build from source
+
+```
+┌─────────────────────────────────────────────────────────────────────────┐
+│  REQUIREMENTS                                                           │
+└─────────────────────────────────────────────────────────────────────────┘
+```
+
+```bash
+sudo apt install pkg-config libgtk-4-dev libadwaita-1-dev rustup
+```
+
+```bash
+./build-deb.sh
+```
+
+---
+
+## Security
+
+```
+┌─────────────────────────────────────────────────────────┬───────────────────────────────────────────────────┐
+│  FEATURE                                                │  DETAIL                                           │
+├─────────────────────────────────────────────────────────┼───────────────────────────────────────────────────┤
+│  Crypto core                                            │  Tesseract — my own cascade engine                │
+│  Encryption                                             │  AES-256-GCM → ChaCha20-Poly1305 → AES-256-GCM-SIV│
+│  Key derivation                                         │  Argon2id — Strong (64MiB) / Paranoid (256MiB)    │
+```
+│  Salt                                                   │  Unique random salt per vault, stored in header   │
+│  Nonce                                                  │  Fresh random nonce on every write, no reuse      │
+│  Memory                                                 │  Decrypted content zeroed when app locks          │
+│  Swap protection                                        │  mlock — key material pinned in RAM               │
+│  Auto-lock                                              │  Configurable inactivity timeout                  │
+│  Clipboard                                              │  Auto-clear after copying sensitive content       │
+│  Portability                                            │  Password-only unlock, no machine binding         │
+│  Network                                                │  Zero — nothing leaves your device                │
+└─────────────────────────────────────────────────────────┴───────────────────────────────────────────────────┘
+```
+
+```
+┌─────────────────────────────────────────────────────────────────────────┐
+│  All data encrypted locally.                                            │
+│  No ads / no tracking / no internet connectivity.                       │
+└─────────────────────────────────────────────────────────────────────────┘
+```
+
+---
+
+## UNINSTALL
+
+```bash
+sudo apt remove notas      # .deb
+sudo snap remove notas     # snap
+```
+
+```
+┌─────────────────────────────────────────────────────────────────────────┐
+│  User data is removed automatically on uninstall.                       │
+│  A reinstall always starts clean.                                       │
+└─────────────────────────────────────────────────────────────────────────┘
+```
+
+---
+
+## LICENSE
+
+```
+┌─────────────────────────────────────────────────────────────────────────┐
+│  MIT License                                                            │
+│  Copyright (c) 2025 JEGLY. All rights reserved.                        │
+│                                                                         │
+│  Permission is hereby granted, free of charge, to any person           │
+│  obtaining a copy of this software and associated documentation         │
+│  files (the "Software"), to deal in the Software without restriction,  │
+│  including without limitation the rights to use, copy, modify, merge,  │
+│  publish, distribute, sublicense, and/or sell copies of the Software,  │
+│  and to permit persons to whom the Software is furnished to do so,     │
+│  subject to the following conditions:                                   │
+│                                                                         │
+│  The above copyright notice and this permission notice shall be         │
+│  included in all copies or substantial portions of the Software.        │
+│                                                                         │
+│  THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND.       │
+│  IN NO EVENT SHALL THE AUTHORS BE LIABLE FOR ANY CLAIM, DAMAGES OR     │
+│  OTHER LIABILITY ARISING FROM USE OF THE SOFTWARE.                     │
+└─────────────────────────────────────────────────────────────────────────┘
+```
+
+![GitHub all releases](https://img.shields.io/github/downloads/jegly/Notas/total)
+
+
+---
+
+### 📡 Follow
+
+free trading signals — daily picks → https://194-242-56-10.sslip.io/m/gh
